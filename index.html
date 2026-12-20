@@ -21,6 +21,8 @@ a{color:#b4233a}body.dark a{color:#ff9aa5}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .view{display:none}.view.on{display:block}
+#tip{position:fixed;z-index:20;max-width:280px;background:#241631;color:#fff;border-radius:12px;padding:10px 12px;font-size:.9rem;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;display:none}#tip b{color:#ffd166}
+[data-tip]{cursor:pointer}[data-tip]:focus{outline:none}[data-tip]:focus-visible circle,[data-tip]:focus-visible rect{stroke:#ffd166;stroke-width:3}
 .wrap{max-width:1240px;margin:auto;padding:0 18px}
 </style>
 </head>
@@ -90,7 +92,7 @@ main:focus{outline:none}
     <h2 id="isoT">Out of every 100 U.S. adults in 2025</h2>
     <div id="people" role="img" aria-labelledby="isoT isoL"></div>
     <div class="legend" id="isoL"></div>
-    <p class="note">Each figure stands for 1 in 100 adults, rounded from the survey estimates.</p>
+    <p class="note">Each figure stands for 1 in 100 adults, rounded from the survey estimates. Tap a figure for the numbers.</p>
    </figure>
   </div>
  </div>
@@ -122,7 +124,7 @@ main:focus{outline:none}
   <div class="facts" id="facts"></div>
  </div></div>
  <div class="band" style="padding-top:0"><div class="wrap">
-  <h2>Start here</h2><p class="sub">Pick a tool. Every chart has a table with the exact numbers underneath.</p>
+  <h2>Start here</h2><p class="sub">Pick a tool. Click or tap any dot, figure, bar or card to see its exact numbers; every chart also has a table underneath.</p>
   <div class="tiles" id="tiles"></div>
  </div></div>
 </section>
@@ -192,12 +194,21 @@ ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;widt
  </div>
 </section>
 
+<section class="view" id="v-live" aria-labelledby="h-live">
+ <div class="phead"><div class="wrap"><div class="big" data-icon="live"></div><div><h1 id="h-live">Live from CDC: overdose deaths in the U.S.</h1><p>Overdose is the deadliest outcome of substance use disorder. This page loads the newest national provisional counts straight from the CDC each time you open it, so it stays current as new months are released.</p></div></div></div>
+ <div class="wrap">
+  <div class="panel"><div id="liveStatus" class="note" role="status">Loading the latest CDC data…</div><div class="stats" id="liveStats" style="margin-top:12px"></div></div>
+  <div class="panel"><h2 id="liveTitle">Overdose deaths in the 12 months ending each month, by drug</h2><div class="chart" id="liveChart"></div><div class="legend" id="liveLeg" style="margin-top:8px"></div><div class="scroll" id="liveTable"></div>
+  <p class="note">Source: CDC National Center for Health Statistics, Vital Statistics Rapid Release, provisional drug overdose death counts (data.cdc.gov dataset xkb8-kh2a), reported counts for the United States. Recent months are provisional and may rise as death investigations are completed. A death can involve more than one drug, so drug lines do not add up to the total.</p></div>
+ </div>
+</section>
+
 <section class="view" id="v-help" aria-labelledby="h-help">
  <div class="phead"><div class="wrap"><div class="big" data-icon="help"></div><div><h1 id="h-help">How to use this site</h1><p>Four steps, no account and no download needed.</p></div></div></div>
  <div class="wrap"><div class="panel">
   <ol class="steps">
    <li><strong>Pick a page</strong> from the menu at the top. <em>Explore</em> compares groups; <em>Gaps</em> shows who went without care; <em>Profile</em> combines several characteristics at once; <em>2024 vs 2025</em> shows change over time.</li>
-   <li><strong>Choose from the drop-down lists.</strong> The chart and the table update right away. Every chart has a table with the exact numbers, which screen readers can read.</li>
+   <li><strong>Choose from the drop-down lists.</strong> The chart and the table update right away. <strong>Click or tap any dot, bar, figure or card</strong> to see its exact numbers in a pop-up; on a computer, just point at it. Press Esc or click elsewhere to close it. Every chart has a table with the exact numbers, which screen readers can read.</li>
    <li><strong>Read the range in brackets.</strong> It is the 95% confidence interval. When the ranges of two groups do not overlap, the difference between them is very unlikely to be due to chance.</li>
    <li><strong>Download the numbers</strong> from <a href="#methods">Methods &amp; data</a> for a report, a grant or a class. Please cite the source given there.</li>
   </ol>
@@ -277,12 +288,13 @@ change:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
 help:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
 methods:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2"/><path d="M20 4v14h-6"/>',
 about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
+live:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
 brain:'<path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-2zM15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
 pill:'<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 8.3l5 7.4"/>',
 overlap:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
 heart:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M8 12h2l1.5-3 2 6 1.5-3h1"/>'};
 const ico=(k,cls="i")=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-const NAV=[["home","Home"],["explore","Explore"],["gaps","Gaps"],["profile","Profile"],["change","2024 vs 2025"],["help","How to use"],["methods","Methods"],["about","About"]];
+const NAV=[["home","Home"],["explore","Explore"],["gaps","Gaps"],["profile","Profile"],["change","2024 vs 2025"],["live","Live CDC"],["help","How to use"],["methods","Methods"],["about","About"]];
 document.getElementById("nav").innerHTML=NAV.map(([k,l])=>`<a href="#${k}">${ico(k)}${l}</a>`).join("");
 document.querySelectorAll("[data-icon]").forEach(e=>e.innerHTML=ico(e.dataset.icon));
 
@@ -300,11 +312,12 @@ const all=o=>one("g_all","All adults",o).p;
 const both=Math.round(all("cooc")),amiO=Math.round(all("ami")-all("cooc")),sudO=Math.round(all("sud")-all("cooc")),none=100-both-amiO-sudO;
 const COL={both:"#ff5f6d",ami:"#f6b93b",sud:"#9d8cff",none:"rgba(255,255,255,.22)"};
 const seq=[...Array(both).fill("both"),...Array(amiO).fill("ami"),...Array(sudO).fill("sud"),...Array(none).fill("none")];
-document.getElementById("people").innerHTML=seq.map(k=>`<svg viewBox="0 0 24 30" aria-hidden="true"><circle cx="12" cy="7" r="5.5" fill="${COL[k]}"/><path d="M2.5 29c0-8 4.2-12.5 9.5-12.5S21.5 21 21.5 29z" fill="${COL[k]}"/></svg>`).join("");
+const PT={both:`<b>Both conditions</b><br>${both} in every 100 adults<br>Estimate: ${f1(all("cooc"))}%`,ami:`<b>Mental illness only</b><br>${amiO} in every 100 adults<br>Any mental illness overall: ${f1(all("ami"))}%`,sud:`<b>Substance use disorder only</b><br>${sudO} in every 100 adults<br>Any substance use disorder overall: ${f1(all("sud"))}%`,none:`<b>Neither condition</b><br>${none} in every 100 adults`};
+document.getElementById("people").innerHTML=seq.map(k=>`<svg viewBox="0 0 24 30" data-tip="${esc(PT[k])}" aria-hidden="true"><circle cx="12" cy="7" r="5.5" fill="${COL[k]}"/><path d="M2.5 29c0-8 4.2-12.5 9.5-12.5S21.5 21 21.5 29z" fill="${COL[k]}"/></svg>`).join("");
 document.getElementById("isoL").innerHTML=[["both",both,"have both"],["ami",amiO,"mental illness only"],["sud",sudO,"substance use disorder only"],["none",none,"neither"]].map(([k,n,t])=>`<span><i style="background:${COL[k]}"></i><b>${n}</b>&nbsp;${t}</span>`).join("");
 
 const ST=[["ami","Any mental illness","brain","#fde7bd"],["sud","Substance use disorder","pill","#e3ddff"],["cooc","Both at once","overlap","#ffd6da"],["thk","Seriously thought about suicide","heart","#f3e3ee"]];
-document.getElementById("stats").innerHTML=ST.map(([o,l,ic,bg])=>{const r=one("g_all","All adults",o);return `<div class="stat"><div class="ic" style="background:${bg}">${ico(ic)}</div><div><div class="n">${f1(r.p)}%</div><div class="l">${l}<br>(${f1(r.lo)}% to ${f1(r.hi)}%)</div></div></div>`}).join("");
+document.getElementById("stats").innerHTML=ST.map(([o,l,ic,bg])=>{const r=one("g_all","All adults",o);return `<div class="stat" tabindex="0" data-tip="${esc(`<b>${l}</b><br>${f1(r.p)}% of U.S. adults, ${D.years}<br>95% CI: ${f1(r.lo)}% to ${f1(r.hi)}%<br>Survey respondents: ${r.n.toLocaleString()}`)}"><div class="ic" style="background:${bg}">${ico(ic)}</div><div><div class="n">${f1(r.p)}%</div><div class="l">${l}<br>(${f1(r.lo)}% to ${f1(r.hi)}%)</div></div></div>`}).join("");
 const A=(g,l,o)=>one(g,l,o).p;
 const FACTS=[
  [f1(A("g_all","All adults","cooc_notx"))+"%","of adults with both conditions received neither mental health nor substance use treatment."],
@@ -313,7 +326,7 @@ const FACTS=[
  [f1(A("g_pov","Below poverty","cooc"))+"%",`of adults below the poverty level had both conditions, compared with ${f1(A("g_pov","Above 2× poverty level","cooc"))}% of adults with income above twice the poverty level.`],
  [f1(A("g_age","26–34","cooc"))+"%",`of adults aged 26–34 had both conditions, and ${f1(A("g_age","18–25","cooc"))}% of adults aged 18–25: the highest rates of any age group.`]];
 document.getElementById("facts").innerHTML=FACTS.map(([b,t])=>`<div class="fact"><b>${b}</b>${t}</div>`).join("");
-const TILES=[["explore","Explore by group","Compare age, sex, race and ethnicity, income, insurance, rural and urban areas, veterans and people arrested in the past year."],["gaps","Treatment gaps","How many adults with a condition received no treatment."],["profile","Profile builder","Pick a set of characteristics and see the estimated chance of each condition."],["change","2024 vs 2025","What changed between the two latest survey years."],["methods","Methods & data","Where the numbers come from, how they were calculated, and downloads."],["about","About","Why this site exists and who built it."]];
+const TILES=[["explore","Explore by group","Compare age, sex, race and ethnicity, income, insurance, rural and urban areas, veterans and people arrested in the past year."],["gaps","Treatment gaps","How many adults with a condition received no treatment."],["profile","Profile builder","Pick a set of characteristics and see the estimated chance of each condition."],["change","2024 vs 2025","What changed between the two latest survey years."],["live","Live CDC","The newest national overdose death counts, loaded from the CDC each visit."],["methods","Methods & data","Where the numbers come from, how they were calculated, and downloads."],["about","About","Why this site exists and who built it."]];
 document.getElementById("tiles").innerHTML=TILES.map(([k,t,s])=>`<a class="tile" href="#${k}"><div class="ic" style="background:var(--soft)">${ico(k)}</div><div><strong>${t}</strong><span>${s}</span></div></a>`).join("");
 
 // Dot chart
@@ -328,7 +341,8 @@ function chart(el,rows,title,ref){
    s+=`<line x1="${lw}" x2="${lw+pw}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".06"/><text x="${lw-10}" y="${y+5}" font-size="${narrow?12.5:14}" text-anchor="end"${r.l==="All adults"?' font-weight="700"':''}>${esc(lab)}</text>`;
    if(r.s){s+=`<text x="${lw+6}" y="${y+5}" font-size="12.5" opacity=".7">Too few respondents</text>`;return}
    const c=r.l==="All adults"?"currentColor":DOT[i%DOT.length],x=lw+r.p/max*pw,x1=lw+r.lo/max*pw,x2=lw+r.hi/max*pw;
-   s+=`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity=".35"/><circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${x2+8}" y="${y+5}" font-size="13.5" font-weight="700">${f1(r.p)}%${r.c?" †":""}</text>`});
+   const tip=`<b>${esc(r.l)}</b><br>${f1(r.p)}%${r.c?" (read with caution)":""}<br>95% CI: ${f1(r.lo)}% to ${f1(r.hi)}%`+(r.n?`<br>Survey respondents: ${r.n.toLocaleString()}`:"")+(ref!=null&&r.l!=="All adults"?`<br>${r.p>ref?"Above":"Below"} all adults (${f1(ref)}%)`:"");
+   s+=`<g tabindex="0" role="button" aria-label="${esc(r.l)}: ${f1(r.p)} percent" data-tip="${esc(tip)}"><rect x="${lw}" y="${y-rh/2}" width="${pw}" height="${rh}" fill="transparent"/><line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity=".35"/><circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${x2+8}" y="${y+5}" font-size="13.5" font-weight="700">${f1(r.p)}%${r.c?" †":""}</text></g>`});
   el.innerHTML=s+"</svg>"};
  draw();if(!el._ro){el._ro=new ResizeObserver(()=>el._draw&&el._draw());el._ro.observe(el)}el._draw=draw}
 function table(rows,cap){let h=`<table><caption class="note" style="text-align:left">${esc(cap)}</caption><thead><tr><th scope="col">Group</th><th class="num" scope="col">Percent</th><th class="num" scope="col">95% confidence interval</th><th class="num" scope="col">Respondents</th></tr></thead><tbody>`;
@@ -353,7 +367,7 @@ function drawCh(){let rows=D.cmp.filter(r=>r.o===sC.value&&(r.g==="g_all"||r.g==
  const mx=Math.max(...rows.map(r=>Math.max(r.a,r.b)))||1;
  let h=`<table><caption class="note" style="text-align:left">Table: ${esc(t)}</caption><thead><tr><th scope="col">Group</th><th scope="col" style="width:28%">Percent of adults</th><th class="num" scope="col">2024</th><th class="num" scope="col">2025</th><th class="num" scope="col">Change (95% CI)</th><th scope="col">Reading</th></tr></thead><tbody>`;
  rows.forEach(r=>{const small=Math.min(r.n4,r.n5)<50;const read=small?"Too few respondents":r.hi<0?"Lower in 2025":r.lo>0?"Higher in 2025":"No clear change";
-  h+=`<tr><th scope="row" style="font-weight:400">${esc(r.l)}</th><td aria-hidden="true"><div style="height:10px;width:${r.a/mx*100}%;background:#cdbbdb;border-radius:5px;margin:2px 0"></div><div style="height:10px;width:${r.b/mx*100}%;background:#ff5f6d;border-radius:5px"></div></td>`+(small?`<td class="num" colspan="3">Not shown</td>`:`<td class="num">${f1(r.a)}%</td><td class="num">${f1(r.b)}%</td><td class="num">${r.d>0?"+":""}${f1(r.d)} (${f1(r.lo)} to ${f1(r.hi)})</td>`)+`<td>${read}</td></tr>`});
+  h+=`<tr><th scope="row" style="font-weight:400">${esc(r.l)}</th><td aria-hidden="true" data-tip="${esc(`<b>${r.l}</b><br>2024: ${f1(r.a)}%<br>2025: ${f1(r.b)}%<br>Change: ${r.d>0?"+":""}${f1(r.d)} points (${f1(r.lo)} to ${f1(r.hi)})`)}"><div style="height:10px;width:${r.a/mx*100}%;background:#cdbbdb;border-radius:5px;margin:2px 0"></div><div style="height:10px;width:${r.b/mx*100}%;background:#ff5f6d;border-radius:5px"></div></td>`+(small?`<td class="num" colspan="3">Not shown</td>`:`<td class="num">${f1(r.a)}%</td><td class="num">${f1(r.b)}%</td><td class="num">${r.d>0?"+":""}${f1(r.d)} (${f1(r.lo)} to ${f1(r.hi)})</td>`)+`<td>${read}</td></tr>`});
  document.getElementById("chTable").innerHTML=h+`</tbody></table><p class="note">Lilac bar: 2024. Coral bar: 2025.</p>`}
 sC.onchange=sCg.onchange=drawCh;drawCh();
 // Profile
@@ -376,12 +390,60 @@ PF.forEach(g=>document.getElementById("pf_"+g).onchange=drawPf);drawPf();
 document.getElementById("dl").onclick=()=>{const ALL={...OUT,...GAP};let c="grouping,group,measure,percent,ci_low,ci_high,respondents,suppressed,caution\n";
  D.est.forEach(e=>{c+=[GRP[e.g],e.l,ALL[e.o],e.s?"":e.p,e.s?"":e.lo,e.s?"":e.hi,e.n,e.s,e.c].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")+"\n"});
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="copredict_estimates_"+D.years+".csv";a.click()};
+// Pop-up numbers: hover, click, tap or keyboard
+const tipEl=document.createElement("div");tipEl.id="tip";tipEl.setAttribute("role","status");document.body.appendChild(tipEl);let pinned=null;
+function showTip(el,x,y){tipEl.innerHTML=el.getAttribute("data-tip");tipEl.style.display="block";const w=tipEl.offsetWidth,h=tipEl.offsetHeight;
+ if(x==null){const b=el.getBoundingClientRect();x=b.left+b.width/2;y=b.top}
+ tipEl.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+"px";tipEl.style.top=(y-h-14<8?y+20:y-h-14)+"px"}
+const hideTip=()=>{tipEl.style.display="none";pinned=null};
+document.addEventListener("pointermove",e=>{if(pinned||e.pointerType!=="mouse")return;const t=e.target.closest&&e.target.closest("[data-tip]");t?showTip(t,e.clientX,e.clientY):hideTip()});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t){pinned=t;showTip(t,e.clientX,e.clientY)}else hideTip()});
+document.addEventListener("focusin",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t)showTip(t)});
+document.addEventListener("focusout",()=>{if(!pinned)hideTip()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+addEventListener("scroll",()=>{if(!pinned)hideTip()},{passive:true});
+
+// Live CDC feed (national provisional overdose deaths)
+const LIVE=[["Number of Drug Overdose Deaths","All drug overdoses","#2a1238"],["Synthetic opioids, excl. methadone (T40.4)","Synthetic opioids (mainly fentanyl)","#ff5f6d"],["Psychostimulants with abuse potential (T43.6)","Psychostimulants (mainly methamphetamine)","#e0912a"],["Cocaine (T40.5)","Cocaine","#8c6ad8"],["Heroin (T40.1)","Heroin","#3d8b7d"]];
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let liveRows=null,liveLoaded=false;
+async function loadLive(){if(liveLoaded)return;liveLoaded=true;const st=document.getElementById("liveStatus");
+ const q="https://data.cdc.gov/resource/xkb8-kh2a.json?$select=year,month,indicator,data_value&$where="+encodeURIComponent("state='US' AND year>='2019' AND indicator in("+LIVE.map(l=>"'"+l[0]+"'").join(",")+")")+"&$limit=5000";
+ try{const r=await fetch(q);if(!r.ok)throw new Error(r.status);const js=await r.json();
+  const ser={};LIVE.forEach(l=>ser[l[0]]={});const keys=new Set();
+  js.forEach(d=>{const m=MON.indexOf(d.month);const v=parseFloat(d.data_value);if(m<0||isNaN(v)||!ser[d.indicator])return;const k=(+d.year)*12+m;ser[d.indicator][k]=v;keys.add(k)});
+  const ks=[...keys].sort((a,b)=>a-b);if(!ks.length)throw new Error("no rows");liveRows={ser,ks};drawLive();
+  const lab=k=>MON[k%12]+" "+Math.floor(k/12),tot=ser[LIVE[0][0]],last=ks.filter(k=>tot[k]!=null).pop(),prev=last-12;
+  const peakK=ks.filter(k=>tot[k]!=null).reduce((a,b)=>tot[b]>tot[a]?b:a);const ch=tot[prev]?(tot[last]-tot[prev])/tot[prev]*100:null;
+  st.textContent="Loaded live from CDC on "+new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+". Latest period: 12 months ending "+lab(last)+".";
+  const card=(n,l,ic,bg,tip)=>`<div class="stat" tabindex="0" data-tip="${esc(tip)}"><div class="ic" style="background:${bg}">${ico(ic)}</div><div><div class="n">${n}</div><div class="l">${l}</div></div></div>`;
+  const fen=ser[LIVE[1][0]][last];
+  document.getElementById("liveStats").innerHTML=card(Math.round(tot[last]).toLocaleString(),"overdose deaths in the 12 months ending "+lab(last),"live","#ffd6da",`<b>All drug overdoses</b><br>${Math.round(tot[last]).toLocaleString()} deaths, 12 months ending ${lab(last)}<br>Provisional CDC count`)+
+   (ch!=null?card((ch>0?"+":"")+ch.toFixed(1)+"%","change from the 12 months ending "+lab(prev),"change","#e3ddff",`<b>One-year change</b><br>${Math.round(tot[prev]).toLocaleString()} → ${Math.round(tot[last]).toLocaleString()} deaths`):"")+
+   card(Math.round(tot[peakK]).toLocaleString(),"deaths at the peak, 12 months ending "+lab(peakK),"heart","#fde7bd",`<b>Highest 12-month total since 2019</b><br>${lab(peakK)}: ${Math.round(tot[peakK]).toLocaleString()} deaths`)+
+   (fen!=null?card(Math.round(fen/tot[last]*100)+"%","of recent overdose deaths involved synthetic opioids (mainly fentanyl)","pill","#f3e3ee",`<b>Synthetic opioids</b><br>${Math.round(fen).toLocaleString()} of ${Math.round(tot[last]).toLocaleString()} deaths, 12 months ending ${lab(last)}`):"");
+ }catch(e){st.innerHTML="The live CDC data could not be loaded right now. Please refresh the page, or view the data directly at <a href=\"https://data.cdc.gov/d/xkb8-kh2a\">data.cdc.gov</a>.";}}
+function drawLive(){if(!liveRows)return;const {ser,ks}=liveRows,el=document.getElementById("liveChart");const lab=k=>MON[k%12].slice(0,3)+" "+Math.floor(k/12);
+ const W=Math.max(320,el.clientWidth||800),H=W<560?300:380,L=W<560?46:64,R=14,T=14,B=34,pw=W-L-R,ph=H-T-B;
+ let mx=0;LIVE.forEach(l=>ks.forEach(k=>{const v=ser[l[0]][k];if(v>mx)mx=v}));mx*=1.08;const X=i=>L+i/(ks.length-1)*pw,Y=v=>T+ph-v/mx*ph;
+ const step=mx>80000?20000:mx>40000?10000:5000;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Line chart of U.S. overdose deaths in the 12 months ending each month, by drug. Exact values are in the table below.">`;
+ for(let v=0;v<=mx;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".1"/><text x="${L-6}" y="${Y(v)+4}" font-size="11.5" text-anchor="end">${v>=1000?v/1000+"k":v}</text>`;
+ ks.forEach((k,i)=>{if(k%12===0)s+=`<text x="${X(i)}" y="${H-10}" font-size="11.5" text-anchor="middle">${Math.floor(k/12)}</text>`});
+ LIVE.forEach(([id,name,c])=>{const pts=ks.map((k,i)=>ser[id][k]!=null?`${X(i).toFixed(1)},${Y(ser[id][k]).toFixed(1)}`:null).filter(Boolean);s+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${c==="#2a1238"?"currentColor":c}" stroke-width="${c==="#2a1238"?3.5:2.5}" stroke-linejoin="round"/>`});
+ const cw=pw/(ks.length-1);ks.forEach((k,i)=>{const tip=`<b>12 months ending ${MON[k%12]} ${Math.floor(k/12)}</b>`+LIVE.map(([id,n])=>ser[id][k]!=null?`<br>${n}: ${Math.round(ser[id][k]).toLocaleString()}`:"").join("");
+  s+=`<rect x="${X(i)-cw/2}" y="${T}" width="${cw}" height="${ph}" fill="transparent" data-tip="${esc(tip)}"/>`});
+ const li=ks.length-1;LIVE.forEach(([id,n,c])=>{const v=ser[id][ks[li]];if(v!=null)s+=`<circle cx="${X(li)}" cy="${Y(v)}" r="5" fill="${c==="#2a1238"?"currentColor":c}"/>`});
+ el.innerHTML=s+"</svg>";
+ document.getElementById("liveLeg").innerHTML=LIVE.map(([,n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+ const rows=ks.filter(k=>k%12===ks[ks.length-1]%12).reverse();
+ document.getElementById("liveTable").innerHTML=`<table><caption class="note" style="text-align:left">Table: U.S. overdose deaths in the 12 months ending ${MON[ks[ks.length-1]%12]} of each year</caption><thead><tr><th scope="col">12 months ending</th>${LIVE.map(l=>`<th class="num" scope="col">${l[1]}</th>`).join("")}</tr></thead><tbody>`+rows.map(k=>`<tr><th scope="row" style="font-weight:400">${MON[k%12]} ${Math.floor(k/12)}</th>${LIVE.map(l=>`<td class="num">${ser[l[0]][k]!=null?Math.round(ser[l[0]][k]).toLocaleString():"–"}</td>`).join("")}</tr>`).join("")+"</tbody></table>";
+ if(!el._ro){el._ro=new ResizeObserver(drawLive);el._ro.observe(el)}}
 // Router
 const views=NAV.map(n=>n[0]);
 function route(){let h=location.hash.slice(1);if(!views.includes(h))h="home";views.forEach(v=>document.getElementById("v-"+v).classList.toggle("on",v===h));
  document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  document.title=(h==="home"?"":document.querySelector("#v-"+h+" h1").textContent+" | ")+"CoPredict";window.scrollTo(0,0);document.getElementById("main").focus({preventScroll:true});
- [["explore",drawEx],["gaps",drawGap],["profile",drawPf]].forEach(([v,f])=>{if(v===h)f()})}
+ [["explore",drawEx],["gaps",drawGap],["profile",drawPf],["live",()=>{loadLive();drawLive()}]].forEach(([v,f])=>{if(v===h)f()});hideTip()}
 window.onhashchange=route;route();
 const md=document.getElementById("mode");try{if(localStorage.getItem("cp-dark")==="1")document.body.classList.add("dark")}catch(e){}
 md.onclick=()=>{document.body.classList.toggle("dark");try{localStorage.setItem("cp-dark",document.body.classList.contains("dark")?"1":"0")}catch(e){}};
