@@ -43,6 +43,7 @@ nav a[aria-current=page]{background:var(--plum);color:#fff}
 .crisis{background:var(--coral);color:#2a0a10;text-align:center;padding:7px 14px;font-size:.92rem;font-weight:700}
 @media(max-width:860px){.mode{margin-left:auto;order:2}nav{order:3;margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%}nav a{flex:none}}
 main:focus{outline:none}
+@media(max-width:520px){.brand small{display:none}.brand{font-size:1.5rem}}
 </style>
 <header>
  <div class="top">
@@ -56,16 +57,19 @@ main:focus{outline:none}
 <main id="main" tabindex="-1">
 
 <style>
-.hero{background:var(--plum);color:#fff;position:relative;overflow:hidden}
+.hero{background-color:var(--plum);background-image:linear-gradient(100deg,rgba(42,18,56,.9) 0%,rgba(42,18,56,.62) 45%,rgba(42,18,56,.3) 100%),url(hero.jpg),url(https://images.pexels.com/photos/5711023/pexels-photo-5711023.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop);background-size:cover;background-position:center 65%;color:#fff;position:relative;overflow:hidden}
+.hero .credit{position:absolute;right:12px;bottom:6px;font-size:.72rem;color:#cdbbdb;opacity:.85}
+.hero .credit a{color:#cdbbdb}
 .hero .bgfig{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:44px;padding-bottom:48px}
+.hero h1,.hero p.lead{text-shadow:0 2px 12px rgba(20,8,28,.6)}
 .hero h1{font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.05;margin:0 0 14px}
 .hero h1 em{font-style:normal;color:var(--coral)}
 .hero p.lead{font-size:1.1rem;max-width:560px;color:#eadcf3;margin:0 0 22px}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#2a0a10;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px;border:0;font-size:1rem;cursor:pointer;min-height:44px}
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
-.iso{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px}
+.iso{background:rgba(42,18,56,.42);backdrop-filter:blur(2px);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px}
 .iso h2{font-size:1.05rem;margin:0 0 10px;color:#fff;font-weight:700}
 #people{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 #people svg{width:100%;height:auto}
@@ -76,7 +80,7 @@ main:focus{outline:none}
 </style>
 <section class="view" id="v-home" aria-labelledby="h-home">
  <div class="hero">
-  <svg class="bgfig" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="bgfig" style="opacity:.45" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
    <circle cx="180" cy="120" r="260" fill="#f6b93b" opacity=".07"/><circle cx="380" cy="120" r="260" fill="#9d8cff" opacity=".07"/>
    <circle cx="1020" cy="520" r="300" fill="#ff5f6d" opacity=".07"/><circle cx="820" cy="560" r="230" fill="#f6b93b" opacity=".05"/>
    <g fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"><circle cx="980" cy="90" r="120"/><circle cx="1070" cy="90" r="120"/><circle cx="100" cy="520" r="90"/><circle cx="165" cy="520" r="90"/></g>
@@ -95,6 +99,7 @@ main:focus{outline:none}
     <p class="note">Each figure stands for 1 in 100 adults, rounded from the survey estimates. Tap a figure for the numbers.</p>
    </figure>
   </div>
+  <div class="credit">Photo: <a href="https://www.pexels.com/photo/group-of-people-sitting-on-chair-5711023/">Tima Miroshnichenko, Pexels</a></div>
  </div>
 
 <style>

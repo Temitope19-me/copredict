@@ -10,6 +10,8 @@ CoPredict is a free, public website that turns the National Survey on Drug Use a
 - **Treatment gaps:** the share of adults with a condition who received no treatment for it.
 - **Profile builder:** the estimated chance of each condition for adults with a chosen set of characteristics.
 - **2024 vs 2025:** change between years for the measures SAMHSA kept the same.
+- **Live CDC:** the newest national provisional overdose death counts, loaded from the CDC each visit.
+- **Click any chart** to see its exact numbers.
 
 Conditions covered: any mental illness, serious mental illness, substance use disorder, opioid use disorder, co-occurring mental illness and substance use disorder, and serious suicidal thoughts, plans and attempts.
 
@@ -27,6 +29,7 @@ Full details are on the site's Methods & data page.
 - `index.html`: the complete website (one file, all data included).
 - `national_estimates_by_group.csv`: every estimate shown on the site.
 - `change_2024_2025_comparable_measures.csv`: the 2024 vs 2025 comparison.
+- `hero.jpg`: home-page background photo by Tima Miroshnichenko on Pexels (free to use under the Pexels license).
 
 ## Accessibility
 
